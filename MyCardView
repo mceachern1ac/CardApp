@@ -1,1 +1,31 @@
+import SwiftUI
+import SwiftData
+import PhotosUI
+
+struct MyCardView: View {
+    @State private var selectedCardColor: Color = .gray
+    @State private var isTapped = false
+    @Binding var card: CardProfile
+
+    
+    var body: some View {
+        HStack {
+                selectedCardColor
+                .cornerRadius(50)
+                .frame(width: 350 , height: 600)
+                .onTapGesture {
+             
+                }
+                .overlay {
+                    Rectangle()
+                        .frame(width: 300 , height: 350)
+                    ColorPicker("", selection: $selectedCardColor) 
+                }
+        }
+    }
+}
+
+#Preview {
+    MyCardView(card: .constant(CardProfile(cardTitle: "")))
+}
 
